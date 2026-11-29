@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var cfg = window.HSD_CONFIG || {};
+  var cfg = window.AVP_CONFIG || {};
   var form = document.getElementById("contact-form");
   var statusEl = document.getElementById("form-status");
   var btn = document.getElementById("submit-btn");
@@ -19,10 +19,10 @@
   }
 
   function lastSent() {
-    try { return Number(sessionStorage.getItem("hsd_last_sent") || 0); } catch (e) { return 0; }
+    try { return Number(sessionStorage.getItem("avp_last_sent") || 0); } catch (e) { return 0; }
   }
   function markSent() {
-    try { sessionStorage.setItem("hsd_last_sent", String(Date.now())); } catch (e) { /* sin almacenamiento */ }
+    try { sessionStorage.setItem("avp_last_sent", String(Date.now())); } catch (e) { /* sin almacenamiento */ }
   }
 
   function clean(v) { return (v || "").replace(/\s+/g, " ").trim(); }

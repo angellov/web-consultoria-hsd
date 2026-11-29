@@ -1,6 +1,6 @@
 # web-consultoria-hsd
 
-Web de **HSD Agro & Data**: consultoría en olivicultura, almazara, cata, riego deficitario, agricultura regenerativa y SIG/ciencia de datos (Chile y España).
+Web de **AVP Agro & Data**: consultoría en olivicultura, almazara, cata, riego deficitario, agricultura regenerativa y SIG/ciencia de datos (Chile y España).
 
 Sitio estático (HTML + CSS + JS, sin dependencias ni compilación) publicado con GitHub Pages. El formulario de contacto guarda los mensajes en Supabase.
 
