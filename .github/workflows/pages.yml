@@ -1,0 +1,38 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar que no hay claves secretas
+        run: |
+          if grep -rIEn "service_role|sb_secret_" --exclude-dir=.git --exclude-dir=.github --exclude=README.md --exclude-dir=supabase . ; then
+            echo "::error::Se ha encontrado una clave secreta en el repositorio"; exit 1; fi
+      - name: Preparar sitio
+        run: |
+          mkdir _site
+          cp -r index.html privacidad.html css js img .nojekyll _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
